@@ -1,0 +1,320 @@
+/* === Reset + Base === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: #000; /* fallback prevents white flashes */
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Prevent flash of multiple screens on first paint */
+.screen { opacity: 0; visibility: hidden; }
+#hero.screen { opacity: 1; visibility: visible; }
+
+/* === Screens (full-viewport layers) === */
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  min-height: 100svh;            /* mobile-safe viewport height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;               /* scroll content, not background */
+
+  /* Animation */
+  transform: translateY(0);
+  transition:
+    opacity 320ms ease,
+    visibility 0s linear 0s,
+    transform 320ms ease;
+  will-change: opacity, transform;
+  /* Show the active screen */
+.screen:not(.hidden) { 
+  opacity: 1; 
+  visibility: visible; 
+  transform: translateY(0);
+}
+
+}
+
+/* Hidden state — no display:none so animations can run */
+.screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);    /* remove if you want pure fade only */
+  transition:
+    opacity 250ms ease,
+    visibility 0s linear 250ms,
+    transform 250ms ease;
+}
+
+/* === Hero background === */
+#hero {
+  color: #fff;
+  background:
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url('https://media4.giphy.com/media/7ce5oGmwz3orIh1EqM/giphy.gif?cid=9b38fe91moq30mteullbmu25d14ki0iqm2pgdgrivswy2kp3&ep=v1_gifs_username&rid=giphy.gif&ct=g');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll !important; /* fix iOS repaint gaps */
+}
+
+/* Branding */
+.logo { margin-bottom: 40px; text-align: center; }
+.lighthouse { width: 80px; height: 80px; margin-bottom: 10px; }
+.brand { font-size: 18px; font-weight: bold; letter-spacing: 2px; }
+
+.headline {
+  font-size: 48px; font-weight: bold; text-align: center;
+  max-width: 900px; margin-bottom: 40px; line-height: 1.2;
+}
+
+/* Buttons */
+.cta-button {
+  background: #fff; color: #1a2332; padding: 18px 50px; border-radius: 50px;
+  font-size: 20px; font-weight: bold; border: none; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-button:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+/* Menu Screen */
+#menu { background: linear-gradient(135deg, #1a2332 0%, #2d4059 100%); color: #fff; }
+.menu-logo { margin-bottom: 60px; text-align: center; }
+.menu-buttons { display: flex; flex-direction: column; gap: 20px; }
+.menu-button {
+  background: #fff; color: #1a2332; padding: 20px 80px; border-radius: 50px;
+  font-size: 22px; font-weight: bold; border: none; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s; min-width: 300px;
+}
+.menu-button:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+/* Pages */
+.page { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 80px 20px; }
+.page-header { text-align: center; margin-bottom: 60px; }
+.page-header h1 { font-size: 42px; color: #1a2332; margin-bottom: 20px; }
+
+/* Back button */
+.back-button {
+  position: fixed; top: 20px; left: 20px;
+  background: #1a2332; color: #fff; padding: 12px 24px; border-radius: 30px;
+  border: none; cursor: pointer; font-size: 16px; z-index: 1000;
+}
+.back-button:hover { background: #2d4059; }
+
+/* Example content cards / grids (optional: keep if used) */
+.founders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px; max-width: 1200px; margin: 0 auto 80px;
+}
+.founder-card {
+  background: #fff; padding: 30px; border-radius: 20px; text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.founder-photo {
+  width: 150px; height: 150px; border-radius: 50%; background: #ddd;
+  margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #666;
+}
+.founder-name { font-size: 22px; font-weight: bold; color: #1a2332; margin-bottom: 10px; }
+.founder-bio { font-size: 16px; line-height: 1.6; color: #555; }
+
+.mission-section {
+  max-width: 800px; margin: 0 auto; background: #fff; padding: 40px;
+  border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.mission-section h2 { font-size: 32px; color: #1a2332; margin-bottom: 20px; text-align: center; }
+.mission-section p { font-size: 18px; line-height: 1.8; color: #555; }
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px; max-width: 1200px; margin: 0 auto 60px;
+}
+.service-card {
+  background: #fff; padding: 30px; border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.service-card h3 { font-size: 24px; color: #1a2332; margin-bottom: 15px; }
+.service-card p { font-size: 16px; line-height: 1.6; color: #555; margin-bottom: 20px; }
+
+.chatbot-section {
+  max-width: 600px; margin: 60px auto; background: #fff; padding: 30px;
+  border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.chatbot-section h2 { font-size: 28px; color: #1a2332; margin-bottom: 20px; text-align: center; }
+
+.chat-container {
+  border: 2px solid #e0e0e0; border-radius: 15px; padding: 20px;
+  min-height: 300px; max-height: 400px; overflow-y: auto; margin-bottom: 20px;
+}
+.chat-message { margin-bottom: 15px; padding: 12px 18px; border-radius: 15px; max-width: 80%; }
+.bot-message { background: #e3f2fd; margin-right: auto; }
+.user-message { background: #1a2332; color: #fff; margin-left: auto; }
+
+.chat-input-container { display: flex; gap: 10px; }
+.chat-input {
+  flex: 1; padding: 12px 20px; border: 2px solid #e0e0e0; border-radius: 25px; font-size: 16px;
+}
+.chat-send-btn {
+  background: #1a2332; color: #fff; padding: 12px 30px; border-radius: 25px;
+  border: none; cursor: pointer; font-size: 16px;
+}
+.chat-send-btn:hover { background: #2d4059; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .headline { font-size: 32px; padding: 0 20px; }
+  .cta-button, .menu-button { font-size: 18px; padding: 16px 40px; }
+  .menu-button { min-width: 250px; }
+  .page-header h1 { font-size: 32px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .screen, .screen.hidden { transition: none !important; transform: none !important; }
+}
+/* Make the active screen actually show */
+.screen:not(.hidden) {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* Make content pages start a bit lower instead of sticking to the top */
+.screen.page {
+  justify-content: flex-start;                 /* start at top of viewport */
+}
+
+/* Create comfy top spacing for page content */
+.page .page-header {
+  margin-top: clamp(24px, 6vh, 80px);
+}
+
+/* Ensure the services grid sits nicely and cards stretch evenly */
+#services .services-grid {
+  margin-top: 24px;
+  align-items: stretch;                        /* equal-height cards */
+}
+
+#services .service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+/* Consultations — restore the boxed steps */
+.process-steps {
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.step {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.step-number {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  background: #1a2332;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 40px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.step h3 {
+  font-size: 24px;
+  color: #1a2332;
+  margin-bottom: 12px;
+}
+
+.step p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* Consultations CTA box */
+.consultation-cta {
+  text-align: center;
+  max-width: 600px;
+  margin: 60px auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.consultation-cta h2 {
+  font-size: 32px;
+  color: #1a2332;
+  margin-bottom: 16px;
+}
+
+.consultation-cta p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+.schedule-btn {
+  background: #1a2332;
+  color: #fff;
+  padding: 18px 50px;
+  border-radius: 50px;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.schedule-btn:hover {
+  background: #2d4059;
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+/* Make the Harbor Labs PNG logo big and centered */
+.main-logo {
+  width: clamp(220px, 40vw, 400px);  /* scales nicely between 220–400 px */
+  height: auto;
+  display: block;
+  margin: 0 auto 40px;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4)); /* soft glow */
+}
+
+/* Center logo containers on hero/menu */
+.logo,
+.menu-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+/* Main logo styling */
+.main-logo {
+  width: clamp(250px, 45vw, 500px);
+  height: auto;
+  display: block;
+  margin: 0 auto 40px;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+}
+
+.logo,
+.menu-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}

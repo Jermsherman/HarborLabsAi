@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor Labs AI</title>
+
+  <!-- Link external CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Hero Screen -->
+  <div id="hero" class="screen">
+    <div class="logo">
+      <img src="harborlogo.PNG" alt="Harbor Labs AI logo" class="main-logo">
+    </div>
+
+    <h1 class="headline">
+      FEELING LOST IN<br />TODAY'S DIGITAL OCEAN?
+    </h1>
+
+    <button class="cta-button" onclick="showMenu()">Tap For Solutions</button>
+  </div>
+
+  <!-- Menu Screen -->
+  <div id="menu" class="screen hidden">
+    <div class="menu-logo">
+      <img src="harborlogo.PNG" alt="Harbor Labs AI logo" class="main-logo">
+    </div>
+
+    <div class="menu-buttons">
+      <button class="menu-button" onclick="showPage('about')">About</button>
+      <button class="menu-button" onclick="showPage('consultations')">Consultations</button>
+      <button class="menu-button" onclick="showPage('services')">Services</button>
+    </div>
+  </div>
+
+  <!-- About Page -->
+  <div id="about" class="screen page hidden">
+    <button class="back-button" onclick="showMenu()">← Back</button>
+
+    <div class="page-header">
+      <h1>About Harbor Labs AI</h1>
+    </div>
+
+    <div class="founders-grid">
+      <div class="founder-card">
+        <div class="founder-photo">Add Photo</div>
+        <div class="founder-name">Founder Name 1</div>
+        <p class="founder-bio">Short bio about this co-founder: background, strengths, and role at Harbor Labs AI.</p>
+      </div>
+      <div class="founder-card">
+        <div class="founder-photo">Add Photo</div>
+        <div class="founder-name">Founder Name 2</div>
+        <p class="founder-bio">Short bio about this co-founder: background, strengths, and role at Harbor Labs AI.</p>
+      </div>
+      <div class="founder-card">
+        <div class="founder-photo">Add Photo</div>
+        <div class="founder-name">Founder Name 3</div>
+        <p class="founder-bio">Short bio about this co-founder: background, strengths, and role at Harbor Labs AI.</p>
+      </div>
+      <div class="founder-card">
+        <div class="founder-photo">Add Photo</div>
+        <div class="founder-name">Founder Name 4</div>
+        <p class="founder-bio">Short bio about this co-founder: background, strengths, and role at Harbor Labs AI.</p>
+      </div>
+    </div>
+
+    <div class="mission-section">
+      <h2>Our Mission</h2>
+      <p>At Harbor Labs AI, our mission is to guide businesses through the complex digital landscape with innovative AI solutions—delivering clarity, direction, and measurable impact.</p>
+    </div>
+  </div>
+
+  <!-- Services Page -->
+  <div id="services" class="screen page hidden">
+    <button class="back-button" onclick="showMenu()">← Back</button>
+    <div class="page-header"><h1>Our Services</h1></div>
+
+    <div class="services-grid">
+      <div class="service-card"><h3>AI Strategy Consulting</h3><p>Build a focused AI roadmap aligned to your goals and constraints.</p><div class="industries"><strong>Industries:</strong> Healthcare, Finance, Retail, Manufacturing</div></div>
+      <div class="service-card"><h3>Custom AI Solutions</h3><p>Design and ship bespoke AI apps and automations for your workflows.</p><div class="industries"><strong>Industries:</strong> E-commerce, Logistics, Real Estate, Education</div></div>
+      <div class="service-card"><h3>Process Automation</h3><p>Reduce costs and errors with intelligent, scalable workflow automation.</p><div class="industries"><strong>Industries:</strong> Legal, HR, Marketing, Operations</div></div>
+      <div class="service-card"><h3>Data Analytics & Insights</h3><p>Turn data into action with dashboards, forecasting, and anomaly detection.</p><div class="industries"><strong>Industries:</strong> Finance, Marketing, Sales, Healthcare</div></div>
+      <div class="service-card"><h3>AI Training & Workshops</h3><p>Upskill teams with hands-on training and playbooks to deploy AI safely.</p><div class="industries"><strong>Industries:</strong> All industries</div></div>
+      <div class="service-card"><h3>Ongoing Support & Optimization</h3><p>Monitor, retrain, and improve models to maximize long-term ROI.</p><div class="industries"><strong>Industries:</strong> All industries</div></div>
+    </div>
+
+    <!-- Chatbot Section -->
+    <div class="chatbot-section">
+      <h2>Not sure what you need? Let’s chat!</h2>
+      <div class="chat-container" id="chatContainer">
+        <div class="chat-message bot-message">
+          Hi! I'm here to help you find the right AI solution for your business. What industry are you in?
+        </div>
+      </div>
+      <div class="chat-input-container">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." />
+        <button class="chat-send-btn" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consultations Page -->
+  <div id="consultations" class="screen page hidden">
+    <button class="back-button" onclick="showMenu()">← Back</button>
+    <div class="page-header"><h1>Our Discovery Process</h1></div>
+
+    <div class="process-steps">
+      <div class="step"><div class="step-number">1</div><h3>Initial Consultation</h3><p>Free 30-minute discovery call to understand goals, constraints, and current tools.</p></div>
+      <div class="step"><div class="step-number">2</div><h3>Needs Assessment</h3><p>Deep-dive into processes, data, and opportunities where AI can create leverage.</p></div>
+      <div class="step"><div class="step-number">3</div><h3>Solution Design</h3><p>A tailored AI strategy with timelines, integrations, governance, and expected ROI.</p></div>
+      <div class="step"><div class="step-number">4</div><h3>Proposal & Next Steps</h3><p>Clear phases, pricing, and success metrics—so you can move forward confidently.</p></div>
+    </div>
+
+    <div class="consultation-cta">
+      <h2>Ready to Get Started?</h2>
+      <p>Schedule your free consultation today and let's explore how AI can transform your business.</p>
+      <button class="schedule-btn" onclick="scheduleConsultation()">Schedule Consultation</button>
+    </div>
+  </div>
+
+  <!-- Load JavaScript last -->
+  <script src="script.js"></script>
+</body>
+</html>
